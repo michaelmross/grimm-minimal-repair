@@ -4,8 +4,6 @@ This repository contains the reproducibility files for *Minimal Repair of Larges
 
 Grimm’s conjecture asks whether each member of a block of consecutive composites can be assigned a distinct prime divisor. Start by assigning each integer its largest prime factor. If a block has $k$ integers but only $s$ distinct largest factors, at least $k-s$ assignments must change. **Minimal repair** means that exactly $k-s$ changes suffice.
 
-**[Read the paper (PDF)](paper/grimm_minimal_repair.pdf)** · [LaTeX source](paper/grimm_minimal_repair.tex)
-
 ## Results
 
 | Result | Classification | Data |
