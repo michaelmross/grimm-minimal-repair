@@ -1,6 +1,6 @@
 # Minimal Repair of Largest Prime Factors in Grimm’s Conjecture
 
-Michael M. Ross · November 2026
+This repository contains the reproducibility files for *Minimal Repair of Largest Prime Factors in Grimm's Conjecture* (Michael M. Ross, 2026).
 
 Grimm’s conjecture asks whether each member of a block of consecutive composites can be assigned a distinct prime divisor. Start by assigning each integer its largest prime factor. If a block has $k$ integers but only $s$ distinct largest factors, at least $k-s$ assignments must change. **Minimal repair** means that exactly $k-s$ changes suffice.
 
@@ -47,3 +47,7 @@ On first use this downloads the published tables of von Känel–Matschke and Lu
 ### Power-of-two check
 
 The `powers/` directory gives an optional PARI/GP replay of the separate power-of-two restriction for a gap with one repeated pair and an even member. Its README records which parts were checked during manuscript preparation. [Power-of-two computation](powers/README.md)
+
+## License
+
+Code: MIT. Note and data: CC-BY 4.0.
