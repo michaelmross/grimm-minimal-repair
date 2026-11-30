@@ -1,0 +1,57 @@
+gpf_collisions_2_1000000000000.log
+2026-10-14 17:08:30 SUMMARY RANGE [2, 1000000000000)  threads=2  chunks=932 (0 from earlier sessions)  time this session=946.2s  rate=1.06e+09 n/s
+2026-10-14 17:08:30 SUMMARY D-smooth numbers scanned: 2295511139   pairs with equal largest prime divisor within distance D: 24235854
+2026-10-14 17:08:30 SUMMARY runs where the largest prime divisors repeat: 1375   groups: 1376
+2026-10-14 17:08:30 SUMMARY group sizes: 2:1376
+2026-10-14 17:08:30 SUMMARY runs by size of first prime: 10^1-10^2:1 10^2-10^3:3 10^3-10^4:9 10^4-10^5:23 10^5-10^6:38 10^6-10^7:64 10^7-10^8:95 10^8-10^9:155 10^9-10^10:228 10^10-10^11:324 10^11-10^12:435
+2026-10-14 17:08:30 SUMMARY first run in range starts at 23, last at 996148493719
+2026-10-14 17:08:30 SUMMARY longest stretch with no repeat: 30949817472, between the runs starting at 932968658161 and 963918475633
+2026-10-14 17:08:30 SUMMARY largest shared prime: 317 (run at 14785772657)   longest run with a repeat: 445 composites (run at 976551220301)
+2026-10-14 17:08:30 SUMMARY RESULT: every run with a repeated largest prime divisor still has a choice of distinct primes.
+2026-10-14 17:08:30 FINISHED
+
+gpf_collisions_1000000000000_10000000000000.log
+2026-10-14 21:30:08 SUMMARY RANGE [1000000000000, 10000000000000)  threads=4  chunks=8382 (0 from earlier sessions)  time this session=8792.3s  rate=1.02e+09 n/s
+2026-10-14 21:30:08 SUMMARY D-smooth numbers scanned: 10681894064   pairs with equal largest prime divisor within distance D: 55073023
+2026-10-14 21:30:08 SUMMARY runs where the largest prime divisors repeat: 593   groups: 593
+2026-10-14 21:30:08 SUMMARY group sizes: 2:593
+2026-10-14 21:30:08 SUMMARY runs by size of first prime: 10^12-10^13:593
+2026-10-14 21:30:08 SUMMARY first run in range starts at 1008575426237, last at 9968490031429
+2026-10-14 21:30:08 SUMMARY longest stretch with no repeat: 129107414220, between the runs starting at 5054344115423 and 5183451529643
+2026-10-14 21:30:08 SUMMARY largest shared prime: 421 (run at 3557456939303)   longest run with a repeat: 463 composites (run at 3557456939303)
+2026-10-14 21:30:08 SUMMARY RESULT: every run with a repeated largest prime divisor still has a choice of distinct primes.
+2026-10-14 21:30:08 FINISHED
+
+gpf_collisions_10000000000000_100000000000000.log
+2026-10-16 07:20:12 SUMMARY RANGE [10000000000000, 100000000000000)  threads=6  chunks=9736 (156 from earlier sessions, 106 imported from other logs)  time this session=74438.3s  rate=1.09e+09 n/s
+2026-10-16 07:20:12 SUMMARY D-smooth numbers scanned: 58750882308   pairs with equal largest prime divisor within distance D: 176593592
+2026-10-16 07:20:12 SUMMARY runs where the largest prime divisors repeat: 864   groups: 864
+2026-10-16 07:20:12 SUMMARY group sizes: 2:864
+2026-10-16 07:20:12 SUMMARY runs by size of first prime: 10^13-10^14:864
+2026-10-16 07:20:12 SUMMARY first run in range starts at 10156151271181, last at 99752768508517
+2026-10-16 07:20:12 SUMMARY longest stretch with no repeat: 832809801252, between the runs starting at 78787504400629 and 79620314201881
+2026-10-16 07:20:12 SUMMARY largest shared prime: 547 (run at 41231272259731)   longest run with a repeat: 575 composites (run at 41231272259731)
+2026-10-16 07:20:12 SUMMARY RESULT: every run with a repeated largest prime divisor still has a choice of distinct primes.
+2026-10-16 07:20:12 FINISHED
+
+gpf_collisions_100000000000000_1000000000000000.log
+2026-11-04 10:28:51 SUMMARY RANGE [100000000000000, 1000000000000000)  threads=8  chunks=13097 (9585 from earlier sessions, 0 imported from other logs)  time this session=229014.7s  rate=1.05e+09 n/s
+2026-11-04 10:28:51 SUMMARY D-smooth numbers scanned: 302632623204   pairs with equal largest prime divisor within distance D: 492557714
+2026-11-04 10:28:51 SUMMARY runs where the largest prime divisors repeat: 1048   groups: 1048
+2026-11-04 10:28:51 SUMMARY group sizes: 2:1048
+2026-11-04 10:28:51 SUMMARY runs by size of first prime: 10^14-10^15:1048
+2026-11-04 10:28:51 SUMMARY first run in range starts at 100433958111041, last at 998310259347733
+2026-11-04 10:28:51 SUMMARY longest stretch with no repeat: 14777674834908, between the runs starting at 982556174342111 and 997333849177019
+2026-11-04 10:28:51 SUMMARY largest shared prime: 509 (run at 362052771851669)   longest run with a repeat: 599 composites (run at 362052771851669)
+2026-11-04 10:28:51 SUMMARY RESULT: every run with a repeated largest prime divisor still has a choice of distinct primes.
+2026-11-04 10:28:51 FINISHED
+
+grimm_1000000000000_1000000000000000.log
+2026-10-25 05:11:58 SUMMARY RANGE [1000000000000, 1000000000000000)  Dmax=904  threads=6  chunks=14538 (13525 from earlier sessions)  time this session=61622.8s  rate=1.13e+09 n/s
+2026-10-25 05:11:58 SUMMARY D-smooth numbers: 372086702650   windows checked: 14831013   Hall failures: 0
+2026-10-25 05:11:58 SUMMARY largest window: 12 smooth numbers (ending 1576924816984)
+2026-10-25 05:11:58 SUMMARY largest tight set: 1 (window ending 2199023256017); with window start >= 1e9: 1 (ending 2199023256017)
+2026-10-25 05:11:58 SUMMARY checked-window sizes: 6:13531991,7:1213086,8:81020,9:4692,10:216,11:6,12:2
+2026-10-25 05:11:58 SUMMARY tight-set sizes: 0:14831012,1:1
+2026-10-25 05:11:58 SUMMARY RESULT: no Hall failures. Every window of D-smooth numbers in [1000000000000, 1000000000000000) has distinct prime representatives, so Grimm's conjecture holds for every run of composites inside this range (given the maximal-gap table).
+2026-10-25 05:11:58 FINISHED

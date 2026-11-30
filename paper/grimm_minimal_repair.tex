@@ -1,0 +1,403 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\diam}{\operatorname{diam}}
+\setlength{\emergencystretch}{2em}
+\title{Minimal Repair of Largest Prime Factors\\in Grimm's Conjecture}
+\author{Michael M. Ross}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Grimm conjectured that each member of a block of consecutive composites
+can be assigned a distinct prime divisor. We ask how many members can retain
+their largest prime factor. In a block of \(k\) integers with \(s\) distinct
+largest prime factors, at least \(k-s\) assignments must change. We prove
+that this minimum is attained for every block of at most 101 consecutive
+composites, at every height. The proof classifies all 847 prime gaps
+containing two composites at distance at most 100 with the same largest
+prime factor, using published tables of smooth numbers. A separate exhaustive
+computation verifies minimal repair in every prime gap with left endpoint
+below \(10^{15}\). Exactly 3,880 gaps in this range have a repeated largest
+prime factor. One change suffices in 3,879 of them, and two changes are
+necessary and sufficient in \((265621,265703)\).
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.}
+Primary 11A51. Secondary 11A41, 11D61, 11Y50.\\
+\textit{Keywords.} Grimm's conjecture, largest prime factor, consecutive
+composite integers, distinct representatives, smooth numbers, prime gaps.
+
+\section{The repair question}
+
+The largest prime factors of \(24,25,26,27,28\) are \(3,5,13,3,7\).
+Assigning 2 to 24 gives five distinct prime divisors. One change is forced
+by the two occurrences of 3, and one change suffices. Grimm used this block
+when he proposed his conjecture on consecutive composites \cite{grimm}.
+The question here is whether every collision can be resolved this economically.
+
+Write \(P(m)\) for the largest prime factor of \(m>1\). For a finite set
+\(C\) of integers greater than 1, let \(P(C)=\{P(m):m\in C\}\) and put
+\[
+       r(C)=\card{C}-\card{P(C)} .
+\]
+A prime assignment on \(C\) chooses a prime divisor of each \(m\in C\),
+with distinct choices for distinct members. At most one member of each
+largest-prime-factor class can retain its original label. We say that
+\emph{minimal repair} holds on \(C\) if some prime assignment changes
+exactly \(r(C)\) labels. For consecutive primes \(p<p'\) we write
+\(G(p,p')=\{p+1,\ldots,p'-1\}\) for the composites in their gap.
+
+\medskip
+\noindent\textbf{Minimal-repair conjecture.} Every \(G(p,p')\) admits
+minimal repair.
+\medskip
+
+Erd\H{o}s and Selfridge \cite{es} distinguished the length of an interval
+admitting distinct prime representatives from the length on which the
+largest prime factors themselves are distinct. Laishram and Shorey
+\cite{ls} proved ordinary Grimm for starting points through
+\(19\,236\,701\,629\). For several of the surviving intervals in their
+proof, they kept every largest factor except one in a repeated pair.
+Paseman later asked explicitly whether his revised Case II could repair
+all failures of the largest-prime-factor assignment \cite{caseii,paseman}.
+That move gives a member of a repeated class a prime divisor outside the
+current image. Each move increases the image size by one. Conversely, in
+an optimal assignment, one member of each original class keeps its label.
+The remaining members acquire distinct primes outside \(P(C)\), so these
+changes can be made in any order.
+
+\begin{theorem}[Short blocks]\label{thm:short}
+Every block of at most 101 consecutive composite integers admits minimal
+repair, at every height. More precisely, exactly 847 whole prime gaps contain
+two members at distance at most 100 with the same largest prime factor.
+Every one of these gaps admits minimal repair.
+\end{theorem}
+
+\begin{theorem}[Finite census]\label{thm:census}
+Every \(G(p,p')\) with \(p<10^{15}\) admits minimal repair. There are
+3,880 gaps with \(r(G)>0\). Of these, 3,879 have \(r(G)=1\) and one has
+\(r(G)=2\). The latter is \(G(265621,265703)\).
+\end{theorem}
+
+Both results imply the corresponding cases of Grimm's conjecture.
+The short-block theorem uses the published completeness of two Diophantine
+tables. The finite census uses a smooth-number sieve and a published table
+of maximal prime gaps. Eighteen of the 847 gaps in Theorem~\ref{thm:short}
+have left endpoint above \(10^{15}\).
+
+\section{Which assignments can attain the minimum?}
+
+Fix a gap \(G\), write \(L=P(G)\), and let \(N(S)\) be the set of primes
+dividing at least one member of \(S\subseteq G\). A prime divisor outside
+\(L\) is available as a replacement. A prime in \(L\) must be reserved for
+a member whose largest prime factor it is.
+
+\begin{proposition}[Restricted Hall criterion]\label{prop:hall}
+Minimal repair holds on \(G\) if and only if, for every \(S\subseteq G\),
+\[
+       \card{N(S)\setminus L}\ \ge\ \card{S}-\card{P(S)}.
+\]
+\end{proposition}
+\begin{proof}
+Give \(m\) the allowed labels \(P(m)\) and all its prime divisors outside
+\(L\). Their union over \(S\) has size \(\card{P(S)}+\card{N(S)\setminus L}\).
+The displayed condition is Hall's criterion for distinct representatives
+\cite{hall}. An optimal assignment uses only allowed labels. Conversely,
+if a matching of all the members leaves \(q\in L\) unused, give \(q\)
+to any member of its class. That member previously held a label outside
+\(L\). Repeating this operation gives exactly one retained label per class.
+\end{proof}
+
+\begin{proposition}[Restriction]\label{prop:restrict}
+If \(G\) admits minimal repair, then every subset \(C\subseteq G\) admits
+minimal repair with respect to its own set \(P(C)\).
+\end{proposition}
+\begin{proof}
+Restrict an optimal assignment on \(G\) to \(C\). For each \(q\in P(C)\)
+whose original representative was removed, \(q\) is now unused. Give \(q\)
+to any remaining member of its own class. Each such change restores one
+class and preserves every label already restored.
+\end{proof}
+
+Suppose \(S\) is inclusion-minimal among subsets violating the restricted
+Hall criterion. Every allowed prime occurring on \(S\) must occur on at
+least two members. Otherwise deleting its unique member would leave a
+matchable set, and the private prime would extend the matching. In
+particular, every largest-factor class represented in \(S\) repeats within
+\(S\). For ordinary Grimm the same deletion argument applies to all
+prime divisors. In a minimal witness against ordinary Grimm each prime
+divisor divides a difference of two members. Every witness member is
+therefore \(\diam(S)\)-smooth, where \(y\)-smooth means having no prime
+factor exceeding \(y\).
+
+There is an exact test for the common case \(r(G)=1\). Write \(u,v\) for
+the unique repeated pair and \(q=P(u)=P(v)\). Minimal repair holds
+precisely when \(uv\) has a prime divisor outside \(L\). Such a prime
+repairs a member that it divides, and one of the two must make the
+only change. If \(uv\) is even, failure therefore forces \(G\) to contain
+a power of two, since only a power of two can contribute \(2\) to \(L\).
+It also forces every prime divisor of \(uv\) other than \(q\) to occur as
+the largest factor of another member. These restrictions concern the
+optimal assignment. Ordinary Grimm permits reassignments in singleton
+classes as well.
+
+The power-of-two condition has a quantitative consequence. For
+\(2\le j\le1345\), the investigation's prime-bracket calculation finds two
+proved primes surrounding \(2^j\), at distance at most 6,458 from each
+other, with no equal-largest-factor pair in their open interval. To check
+the last assertion for a bracket \((a,b)\), sieve its interior by the primes
+through \(b-a-2\) and compare the largest factors of the fully factored
+members. Every repeated largest factor would occur in this list. The gap
+containing \(2^j\) is contained in the bracket. Hence failure in the
+single-pair case with \(uv\) even requires a power \(2^j\) with
+\(j\ge1346\). The supplement describes this separate computation.
+
+\section{The complete classification at separation 100}
+
+Suppose \(u<v\) lie in one prime gap, \(P(u)=P(v)=q\), and \(v-u\le100\).
+Then \(q\mid v-u\). Write \(u=qa\) and \(v=q(a+h)\), with \(1\le qh\le100\).
+Both cofactors are \(q\)-smooth. Conversely every such cofactor pair gives
+a candidate, subject to \(qa\) being composite and to prime separation.
+The case \(q=2\) consists of powers of two, and Bertrand's postulate
+puts a prime between any two distinct composite powers of two.
+The remaining primes \(q\) fall into two ranges.
+
+\paragraph{Primes \(3\le q\le31\).}
+Here \(h\le33\), so all prime factors of \(h\) are at most 31. Put
+\(g=\gcd(a,h)\). The three integers
+\[
+            a/g,\qquad h/g,\qquad (a+h)/g
+\]
+form a primitive positive solution of \(A+B=C\) supported on the primes
+through 31. Von K\"anel and Matschke \cite{vkm} give all 44,641 such
+solutions up to interchange of the summands. To reconstruct the candidates,
+let either summand be \(t=h/g\), with the other summand \(s=a/g\).
+For each \(g\) with \(gt\le33\), set \(a=gs\) and \(h=gt\).
+Retain \(q\) exactly when \(qh\le100\) and both \(gs\) and \(gC\) are
+\(q\)-smooth. This recovers the original \(g,a,h\) from at least
+one orientation of its primitive triple.
+
+\paragraph{Primes \(37\le q\le97\).}
+Here \(h=1\) or \(2\). The identities
+\[
+       (2a+1)^2-1=4a(a+1),\qquad
+       (a+1)^2-1=a(a+2)
+\]
+reduce both cases to the corrected Luca--Najman tables of \(x\ge2\) with
+\(P(x^2-1)<100\) \cite{ln,erratum}. For \(h=1\), take \(a=(x-1)/2\)
+from the odd table. For \(h=2\), take \(a=x-1\) from both tables. These
+contain 13,374 odd and 2,849 even solutions. For each induced cofactor
+pair, apply the same \(q\)-smoothness and separation tests. Luca and
+Najman's final completeness check removes the dependence of the regulator
+calculation on the generalized Riemann hypothesis.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Stage in the enumeration & Count\\
+\midrule
+Candidates from the 31-smooth triples & 7,929\\
+Candidates from the quadratic tables & 72,671\\
+\midrule
+All distinct candidates & 80,600\\
+Lower member is the prime \(q\) & 91\\
+Composite endpoints separated by a prime & 79,661\\
+Composite pairs in a single prime gap & 848\\
+Distinct containing gaps & 847\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For each composite candidate the verifier tests the intervening integers
+for primality. For a surviving pair it finds the nearest primes on either
+side and checks the restricted matching for their entire gap. All primality
+decisions use the first twelve prime Miller--Rabin bases, with an enforced
+strict upper bound of \(318665857834031151167461\) from Sorenson and
+Webster \cite{sw}. For a gap with interior diameter \(D=p'-p-2\), any
+member having a prime factor above \(D\) has a private largest prime factor.
+Sieving the interior by primes through \(D\) therefore gives all the
+factorizations needed for Proposition~\ref{prop:hall}. Among the 848 pairs,
+828 have \(h=1\), 19 have \(h=2\), and one has \(h=3\). All 847 whole
+gaps pass the matching test.
+
+\begin{proof}[Proof of Theorem~\ref{thm:short}]
+The two enumerations exhaust all allowable \(q\) and \(h\). Consequently
+any gap with a repeated pair at separation at most 100 belongs to the
+verified list. A block of at most 101 composites has diameter at most
+100. If its largest prime factors are distinct, they give the assignment.
+If two agree, apply the whole-gap result and Proposition~\ref{prop:restrict}.
+\end{proof}
+
+In the highest gap on this list, the bounding primes are
+\(1\,448\,484\,469\,194\,894\,011\) and \(1\,448\,484\,469\,194\,894\,133\).
+The members ending in \(048\) and \(131\) share largest prime factor 83.
+Assigning 2 to the former repairs the gap. Thus the classification supplies
+explicit assignments beyond the finite census. It also proves that in
+any failing gap every equal-largest-factor pair must be separated by at
+least 101.
+
+\section{The census below \(10^{15}\)}
+
+The census indexes a gap by its left prime. The largest prime-endpoint gap
+for \(p<10^{15}\) is 906 \cite{nicely,ohp}, so the distance between two
+composites in one such gap is at most 904. More generally, let \(D\)
+be an upper bound for these interior diameters on a search range. If two
+largest prime factors agree at \(q\), then \(q\) divides the distance
+between the members and \(q\le D\). Hence both members are \(D\)-smooth.
+This gives an exhaustive search for collisions without factoring every
+integer below \(10^{15}\).
+
+The computation enumerates the \(D\)-smooth integers in each range,
+groups nearby members by their largest prime factor, and tests every
+equal-factor pair at distance at most \(D\) for an intervening prime.
+Each surviving gap is checked as a whole. Its assignment is certified by
+the list of members that change and their replacement primes. Every other
+member keeps its largest factor. Gaps containing no surviving pair have
+distinct largest factors. At a range boundary the gap containing the cut
+must also be covered. At each of \(10^{13},10^{14},10^{15}\) the cut
+itself is the only member of that gap smooth up to its interior diameter.
+In particular the final gap beginning below \(10^{15}\) is included.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Range of the left prime & Gaps with a repeat & Equal-factor pairs\\
+\midrule
+\(2\le p<10^{13}\)          & 1,968 & 1,969\\
+\(10^{13}\le p<10^{14}\)    & 864 & 864\\
+\(10^{14}\le p<10^{15}\)    & 1,048 & 1,048\\
+\midrule
+Total & 3,880 & 3,881\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In the final decade the scan examined \(302\,632\,623\,204\) smooth
+integers and \(492\,557\,714\) nearby equal-factor candidate pairs.
+The 1,048 surviving gaps each have one repeated pair and one valid change.
+Across all three ranges an independent replay checks 781,618 interior
+integers. It verifies primality of both endpoints, compositeness of the
+interior, the complete list of repeated largest factors, and each recorded
+replacement. The earlier scans were also compared with direct enumeration
+below \(10^8\) and with a second implementation on \([10^9,1.2\cdot10^9)\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:census}]
+The smoothness and separation bounds cover every gap where a change
+is necessary. The assignments for the surviving gaps attain \(r(G)\)
+throughout the three ranges. The only gap with two repeated classes is
+\((265621,265703)\). The integers \(265650,265696\) share largest prime
+23, and \(265639,265680\) share largest prime 41. The census assigns 11
+to 265650 and 5 to 265680, retaining every other largest factor. The
+two repeated classes force both changes. Paseman had already described
+this gap in his smaller search \cite{paseman}.
+\end{proof}
+
+The cofactor difference \(h=(v-u)/q\) measures spacing within a fixed
+largest-factor class. Across the full census its frequencies for
+\(h=1,2,3,4\) are respectively \(3820,55,5,1\). In 3,875 pairs the
+spacing \(d=v-u\) divides \(u\), so the two members are \(dk,d(k+1)\)
+for an integer \(k\). This multiplier can exceed the shared prime \(q\).
+Only six pairs have both members odd. Thus 3,873 of the one-change gaps
+have an even member in the repeated pair. There are 230 pairs
+with \(q\le53\), 625 with \(59\le q\le97\), and 3,026 with \(q\ge101\).
+The largest repeated prime is 547. The longest gap with a repeat contains
+599 composites and begins after \(362\,052\,771\,851\,669\).
+Exactly 830 pairs in 829 gaps below \(10^{15}\) have separation at most
+100. Comparing both endpoints and the repeated prime gives exact agreement
+with the independently generated list in Theorem~\ref{thm:short}.
+
+A separate calculation tests ordinary Grimm directly using Hall's
+condition on windows of smooth integers. On \([10^{12},10^{15})\) it
+examined \(14\,831\,013\) windows and found no Hall failure. This provides
+a check on ordinary Grimm through a different algorithm. Brox and
+Paseman \cite{brox} had reported a provisional verification to \(10^{12}\).
+Arevalo \cite{arevalo} later gave a public computation to the same bound.
+An informal report through \(10^{13}\) \cite{online} records 1,968 gaps
+requiring a matching check, in agreement with the first range above.
+
+\section{Reproducibility and the next case}
+
+The supplement contains the two catalogues and their Python verifiers.
+The short-block verifier reconstructs the 80,600 candidates from the
+three source files, checks their row counts and normalized digests,
+tests prime separation, and constructs the whole-gap assignments. Its
+output lists the 848 pairs. The imported mathematical inputs are
+completeness of the smooth-number tables and the deterministic primality
+bound.
+
+For the finite census, the witness verifier replays the 3,880 recorded
+assignments. A separate reference implementation regenerates all collision
+gaps with left prime in a specified subrange. These two checks serve
+different purposes. Replay certifies the optimum in a listed gap.
+Coverage also requires enumerating all possible collisions under the
+prime-gap bound.
+
+At distance 101 a new shared prime, \(q=101\), first becomes possible.
+Its cofactors have difference one and may themselves contain 101. The
+quadratic tables used here stop at 97. Beyond fixed separation the
+matching problem must also allow several repeated classes to compete
+for the same replacement primes. Proposition~\ref{prop:hall} gives the
+precise condition in that case.
+
+\begin{thebibliography}{99}
+\bibitem{arevalo} F. Arevalo, Grimm's conjecture, certified for all
+\(n\le10^{12}\), computational note, 15 August 2026.
+\url{https://fabianarevalo.com/grimm}.
+\bibitem{brox} J. Brox and G. Paseman, Algorithms for Grimm's conjecture,
+\emph{Contributed Talks, Fourth EACA International School on Computer Algebra
+and its Applications}, Santiago de Compostela, 2018, pp.~1--2.
+\href{https://www.usc.es/regaca/eacaschool18/files/Contributed_talks_EACA2018.pdf}{Conference abstract}.
+\bibitem{es} P. Erd\H{o}s and J. L. Selfridge, Some problems on the prime
+factors of consecutive integers II, \emph{Proc. Washington State Univ.
+Conf. Number Theory}, Pullman, 1971, pp.~13--21.
+\href{https://www.renyi.hu/~p_erdos/1971-24.pdf}{Author's copy}.
+\bibitem{grimm} C. A. Grimm, A conjecture on consecutive composite numbers,
+\emph{Amer. Math. Monthly} \textbf{76} (1969), 1126--1128.
+\href{https://doi.org/10.1080/00029890.1969.12000430}{doi:10.1080/00029890.1969.12000430}.
+\bibitem{hall} P. Hall, On representatives of subsets, \emph{J. London
+Math. Soc.} \textbf{10} (1935), 26--30.
+\href{https://doi.org/10.1112/jlms/s1-10.37.26}{doi:10.1112/jlms/s1-10.37.26}.
+\bibitem{vkm} R. von K\"anel and B. Matschke, Solving \(S\)-unit, Mordell,
+Thue, Thue--Mahler and generalized Ramanujan--Nagell equations via
+Shimura--Taniyama conjecture, \emph{Mem. Amer. Math. Soc.}
+\textbf{286} (2023), no.~1419.
+\href{https://doi.org/10.1090/memo/1419}{doi:10.1090/memo/1419}.
+\href{https://bmatschke.github.io/solving-classical-diophantine-equations/}{Data, \(S\)-unit equation, Table 1}.
+\bibitem{ls} S. Laishram and T. N. Shorey, Grimm's conjecture on consecutive
+integers, \emph{Int. J. Number Theory} \textbf{2} (2006), 207--211.
+\href{https://doi.org/10.1142/S1793042106000498}{doi:10.1142/S1793042106000498}.
+\bibitem{ln} F. Luca and F. Najman, On the largest prime factor of \(x^2-1\),
+\emph{Math. Comp.} \textbf{80} (2011), 429--435.
+\href{https://doi.org/10.1090/S0025-5718-2010-02381-6}{doi:10.1090/S0025-5718-2010-02381-6}.
+\bibitem{erratum} F. Luca and F. Najman, Errata to the preceding article,
+\emph{Math. Comp.} \textbf{83} (2014), 337.
+\href{https://doi.org/10.1090/S0025-5718-2013-02696-8}{doi:10.1090/S0025-5718-2013-02696-8}.
+\href{https://web.math.pmf.unizg.hr/~fnajman/FLFNMC.pdf}{Corrected manuscript}.
+\bibitem{nicely} T. R. Nicely, New maximal prime gaps and first occurrences,
+\emph{Math. Comp.} \textbf{68} (1999), 1311--1315.
+\href{https://doi.org/10.1090/S0025-5718-99-01065-0}{doi:10.1090/S0025-5718-99-01065-0}.
+\bibitem{ohp} T. Oliveira e Silva, S. Herzog and S. Pardi, Empirical
+verification of the even Goldbach conjecture and computation of prime gaps
+up to \(4\cdot10^{18}\), \emph{Math. Comp.} \textbf{83} (2014),
+2033--2060. \href{https://doi.org/10.1090/S0025-5718-2013-02787-1}{doi:10.1090/S0025-5718-2013-02787-1}.
+\bibitem{caseii} G. Paseman, The Grimm Machine(s): a Collatz conjecture
+rival?, MathOverflow, 22 August 2016.
+\url{https://mathoverflow.net/q/248042}.
+\bibitem{paseman} G. Paseman, On comparing two almost injective divisor
+maps, MathOverflow, 24 August 2016.
+\url{https://mathoverflow.net/q/248146}.
+\bibitem{sw} J. Sorenson and J. Webster, Strong pseudoprimes to twelve
+prime bases, \emph{Math. Comp.} \textbf{86} (2017), 985--1003.
+\href{https://doi.org/10.1090/mcom/3134}{doi:10.1090/mcom/3134}.
+\bibitem{online} Apprised, Comment reporting a Grimm verification to
+\(10^{13}\), r/LLMmathematics, 2026.
+\href{https://www.reddit.com/r/LLMmathematics/comments/1qbepk5/comment/ort29z5/}{Computational report}.
+\end{thebibliography}
+\end{document}
