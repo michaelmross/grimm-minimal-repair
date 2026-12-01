@@ -1,6 +1,6 @@
 # Minimal Repair of Largest Prime Factors in Grimm’s Conjecture
 
-This repository contains the reproducibility files for *Minimal Repair of Largest Prime Factors in Grimm's Conjecture*[http://doi.org/10.5281/zenodo.24700137] (Michael M. Ross, 2026).
+This repository contains the reproducibility files for *Minimal Repair of Largest Prime Factors in Grimm's Conjecture*(http://doi.org/10.5281/zenodo.24700137) (Michael M. Ross, 2026).
 
 Grimm’s conjecture asks whether each member of a block of consecutive composites can be assigned a distinct prime divisor. Start by assigning each integer its largest prime factor. If a block has $k$ integers but only $s$ distinct largest factors, at least $k-s$ assignments must change. **Minimal repair** means that exactly $k-s$ changes suffice.
 
