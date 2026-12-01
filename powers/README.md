@@ -1,17 +1,36 @@
 # Prime gaps containing powers of two
 
-Run the following command in this directory with PARI/GP 2.15 or later. The script checks all 1,344 exponents from 2 through 1345. It requires no external tables.
+For each exponent from 2 through 1345, `power_two_brackets.csv` records the distances from the power of two to its left and right bracket endpoints. For a row `j,a,b,s`, the endpoints are `2^j - a` and `2^j + b`. Their difference is the width, and the diameter of the interval strictly between them is `D = a + b - 2`. The final column counts the interior integers all of whose prime factors are at most `D`.
+
+## Verification record
+
+The reviewer ran PARI 2.19.1 `isprime` through cypari2 on both endpoints for every exponent. The archived raw log records the exponent, width, and two successful primality decisions for each of the 1,344 brackets. The proof table adds the left and right offsets and the smooth-row count. The archived observations are the return values of `isprime`. The scripts can generate fresh primality proofs. [Raw PARI log](../review/pari_isprime_raw.log) · [Endpoint proof table](../review/power_of_two_proofs.tsv) · [Proof script](../review/prove_brackets.py)
+
+We independently reconstructed the offsets with gmpy2 2.3.0 and GMP 6.3.0 and reran the integer sieve on every recorded bracket. Both offsets, both recorded proof flags, the width, and the smooth-row count agree for every exponent. The 1,344 intervals contain 1,216,018 interior positions. The largest width occurs only at exponent 1297, with left offset 1,743 and right offset 4,715. The sieve reproduced the review's total of 1,348 smooth rows and found no repeated largest prime factor. GMP's candidate searches use probable-prime tests. The archived PARI run supplies the endpoint proofs. [Local comparison and sieve output](interior_replay.txt)
+
+We also reran the reviewer's table-building code on the raw proof log, using two threads for the map step. It reproduced the 30,113-byte TSV exactly, with SHA-256 `0522d0f4ad2c5951b7f6878c37f02e0d3e93718884aa09dd121f0bed1ece2dda`. [Table-building script](../review/make_power_log.py)
+
+The earlier check of the 1,161 brackets for exponents 2 through 1162 counted 920,129 interior positions and 1,165 diameter-smooth rows. For exponents 1163 through 1345, a separate sieve of all 2,363,445 positions within distance 6,457 of the centers found that the 183 powers of two were the only integers with all prime factors at most 6,458. This independently covers the interiors of the recorded upper-range brackets.
+
+## Reproduce the calculation
+
+Run the original PARI/GP program from this directory to find the bracketing primes directly, prove endpoint primality with `isprime`, and check the interior of each gap. It takes no CSV input.
 
 ```sh
 gp -fq verify_power_two.gp
 ```
 
-For each exponent the script finds candidate primes on opposite sides of `2^j` and proves both endpoints prime with `isprime`. It checks that the bracket width is at most 6,458. Each prime larger than the interior diameter `D = right - left - 2` divides at most one interior integer. The script therefore sieves each interior row by the primes through `D`, records the largest factor of every fully divided row, and checks these factors for repetitions. A successful run prints `PASS: 1344 brackets` followed by the width and smooth-row totals. A failed check reports the exponent and exits with status 1. [PARI arithmetic functions](https://pari.math.u-bordeaux.fr/dochtml/html/Arithmetic_functions.html)
+To work from the explicit offsets, use Python 3.10 or later. The first command checks all interval interiors, compares their offsets and smooth-row counts with the reviewer's table, and checks the widths and all 2,688 success flags against the raw proof log. The second command reruns PARI/GP primality proofs on the 2,688 endpoints specified in the CSV.
 
-If the sole repeated largest-prime-factor pair in a gap has an even member, that member can take 2 whenever 2 is unused. Failure of this repair therefore requires a power of two in the gap. The bracket check excludes exponents through 1345 for this configuration.
+```sh
+python verify_brackets.py --review-dir ../review
+python verify_brackets.py --prove-endpoints
+```
 
-## Checks performed during manuscript preparation
+The sieve divides out every prime through `D` and checks the largest prime factors of rows whose cofactor falls to one. Each prime greater than `D` can divide at most one row because any two distinct rows differ by at most `D`. The check on smooth rows therefore excludes a repeated largest prime factor anywhere in the interval.
 
-The research note reports independent primality and interior checks through exponent 1345. In preparing this supplement, we rechecked the interiors of the 1,161 archived brackets for exponents 2 through 1162. Among 920,129 interior positions, 1,165 had largest prime factor at most the corresponding diameter. No such prime factor repeated within a bracket. The largest archived width over this range was 6,270.
+To reconstruct the manifest in a fresh file, install gmpy2 2.3.0 or later and run the command below. The SHA-256 digest of the archived CSV with LF line endings is `54b8c9527249148576d69c9e609313cef2c926f23169eb5d05f5ceab3fa71b4b`.
 
-For exponents 1163 through 1345, we separately sieved all integers at distance at most 6,457 from each power of two by the primes through 6,458. Of 2,363,445 positions, only the 183 centers were 6,458-smooth. This covers the interiors of all the reported upper-range brackets. PARI/GP was unavailable in the preparation environment, so the GP program supplied here has not been executed there. Its full replay performs the endpoint proofs as well as the interior checks.
+```sh
+python verify_brackets.py --reconstruct reconstructed.csv
+```

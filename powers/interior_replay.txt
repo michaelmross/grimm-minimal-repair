@@ -1,0 +1,5 @@
+Verified 1344 bracket interiors, containing 1216018 positions.
+Largest width 6458, attained at j=1297.
+Diameter-smooth rows 1348. No repeated largest prime factor.
+Matched all 1344 bracket rows and 2688 recorded PARI isprime successes.
+To rerun endpoint primality proofs, supply --prove-endpoints and PARI/GP.

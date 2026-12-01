@@ -8,14 +8,14 @@ Use Python 3.9 or later. From the directory containing the script, run
 python verify_short_blocks.py --fetch --csv regenerated.csv
 ```
 
-The first run retrieves three published text tables into `tables/`. To use local copies, put the three files listed below in one directory and pass `--data-dir DIRECTORY`. Later runs can use the saved copies offline. The output uses decimal integers, comma-separated fields and LF line endings.
+The 31-smooth table is included in `sources/`. The first run downloads the two Luca–Najman tables into `tables/`. Later runs can omit `--fetch`. To run offline on another machine, copy `oddsort.txt` and `evensort.txt` into one directory and pass `--data-dir DIRECTORY`. A copy of the 31-smooth table in that directory also takes precedence over the archived copy. The output uses decimal integers, comma-separated fields and LF line endings.
 
 ## Complete source data
 
 - Rafael von Känel and Benjamin Matschke, primitive solutions to the S-unit equation over the first eleven primes, 44,641 triples. The data authors distribute this table under CC BY-NC 3.0. [Data catalogue](https://bmatschke.github.io/solving-classical-diophantine-equations/) · [Source table](https://bmatschke.github.io/solving-classical-diophantine-equations/s-unit-equation/solutions_2_3_5_7_11_13_17_19_23_29_31.txt)
 - Florian Luca and Filip Najman, corrected list of positive integers $x\ge2$ with $x^2-1$ supported on primes at most 97. The odd and even files contain 13,374 and 2,849 entries. [Corrected paper](https://web.math.pmf.unizg.hr/~fnajman/FLFNMC.pdf) · [Odd table](https://web.math.pmf.unizg.hr/~fnajman/oddsort.txt) · [Even table](https://web.math.pmf.unizg.hr/~fnajman/evensort.txt)
 
-The script checks every source row, the number of distinct solutions, and SHA-256 digests of the sorted numerical data. The authors' published completeness results justify the exhaustive enumeration.
+The script checks every source row, the number of distinct solutions, and SHA-256 digests of the sorted numerical data. The authors' published completeness results justify the exhaustive enumeration. The source notes record the licence of the archived table and the expected digests of all three inputs. [Source notes](sources/README.md)
 
 ## Verification
 

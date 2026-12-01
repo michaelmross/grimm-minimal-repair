@@ -41,15 +41,20 @@ def check(condition, message):
         raise ValueError(message)
 
 
-def obtain(directory, fetch):
-    for name, url in URLS.items():
-        path = directory / name
-        if not path.exists():
-            if not fetch:
-                raise FileNotFoundError(f"{path} is missing. Supply it or run with --fetch.")
-            directory.mkdir(parents=True, exist_ok=True)
-            with urlopen(url, timeout=90) as response:
-                path.write_bytes(response.read())
+def locate_table(name, directory, fetch):
+    path = directory / name
+    if path.is_file():
+        return path
+    if name == ABC:
+        archived = Path(__file__).resolve().parent / "sources" / name
+        if archived.is_file():
+            return archived
+    if not fetch:
+        raise FileNotFoundError(f"{path} is missing. Supply it or run with --fetch.")
+    directory.mkdir(parents=True, exist_ok=True)
+    with urlopen(URLS[name], timeout=90) as response:
+        path.write_bytes(response.read())
+    return path
 
 
 def verify_digest(path, canonical_rows):
@@ -238,10 +243,10 @@ def main():
     parser.add_argument("--fetch", action="store_true")
     parser.add_argument("--csv", type=Path, help="Write the certified pairs and whole-gap repairs.")
     args = parser.parse_args()
-    obtain(args.data_dir, args.fetch)
-    triples = read_triples(args.data_dir / ABC)
-    odd = read_quadratic_table(args.data_dir/"oddsort.txt", 1, 13374)
-    even = read_quadratic_table(args.data_dir/"evensort.txt", 0, 2849)
+    tables = {name: locate_table(name, args.data_dir, args.fetch) for name in URLS}
+    triples = read_triples(tables[ABC])
+    odd = read_quadratic_table(tables["oddsort.txt"], 1, 13374)
+    even = read_quadratic_table(tables["evensort.txt"], 0, 2849)
     small = set(seeds_from_triples(triples))
     large = set(seeds_from_x(odd, even))
     seeds = small | large
