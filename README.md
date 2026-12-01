@@ -55,3 +55,7 @@ The independent review of repository commit `71bf939` also includes a C sieve an
 ### Power-of-two check
 
 If minimal repair fails in a one-pair gap with an even member of the repeated pair, its left prime exceeds $10^{405}$. All 1,344 independently reconstructed brackets agree with the reviewer's endpoint offsets, PARI primality results and interior smooth counts. [Power-of-two computation](powers/README.md) · [PARI run log](review/pari_isprime_raw.log) · [Proof table](review/power_of_two_proofs.tsv)
+
+## License
+
+Code: MIT. Note and data: CC-BY 4.0.
