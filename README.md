@@ -1,6 +1,6 @@
 # Minimal Repair of Largest Prime Factors in Grimm’s Conjecture
 
-This repository contains the reproducibility files for *Minimal Repair of Largest Prime Factors in Grimm's Conjecture*(http://doi.org/10.5281/zenodo.24700137) (Michael M. Ross, 2026).
+This repository contains the reproducibility files for [*Minimal Repair of Largest Prime Factors in Grimm's Conjecture*](http://doi.org/10.5281/zenodo.24700137) (Michael M. Ross, 2026).
 
 Grimm’s conjecture asks whether each member of a block of consecutive composites can be assigned a distinct prime divisor. Start by assigning each integer its largest prime factor. If a block has $k$ integers but only $s$ distinct largest factors, at least $k-s$ assignments must change. **Minimal repair** means that exactly $k-s$ changes suffice.
 
@@ -8,7 +8,7 @@ Grimm’s conjecture asks whether each member of a block of consecutive composit
 
 | Result | Classification | Data |
 | --- | --- | --- |
-| Every block of at most 101 consecutive composites admits minimal repair, at every height. | Exactly 847 prime gaps contain a repeated largest-factor pair at separation at most 100. They contain 848 such pairs, and 18 of the gaps begin above $10^{15}$. | [Short-pair catalogue](shortblock/short_pairs.csv) |
+| Every block of at most 101 consecutive composites admits minimal repair, at every height. | Exactly 847 prime gaps contain a repeated largest-factor pair at separation at most 100. They contain 848 such pairs, and 18 of the gaps begin above $10^{15}$. | [Short-pair catalog](shortblock/short_pairs.csv) |
 | Every prime gap with left endpoint below $10^{15}$ admits minimal repair. | Exactly 3,880 gaps have repeated largest factors. One change suffices in 3,879. The gap $(265621,265703)$ needs two. | [Census with assignments](census/collisions_below_1e15.csv) |
 
 In the two-change gap, 265650 and 265696 both have largest prime factor 23, while 265639 and 265680 both have largest prime factor 41. Assign 11 to 265650 and 5 to 265680. Every other composite in the gap keeps its largest prime factor.
