@@ -1,0 +1,514 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{width=0.9\textwidth,font=footnotesize}
+\IfFileExists{rossmeta.sty}{\usepackage{rossmeta}}{}
+\providecommand{\papermeta}[2]{%
+  \AddToHookNext{env/abstract/after}{%
+    \par\noindent\textit{2020 Mathematics Subject Classification.} #1\par
+    \noindent\textit{Keywords.} #2\par}}
+\usepackage{enumitem}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem*{definition}{Definition}
+\newtheorem{algo}{Algorithm}
+\renewcommand{\thealgo}{\Alph{algo}}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Pp}{P}
+\setlength{\emergencystretch}{2em}
+\title{Minimal Repair of Largest Prime Factors\\in Short Blocks: A Proof by Algorithm\\through Diameter 162}
+\author{Michael M. Ross\\\textit{Independent Researcher}\\
+\small\texttt{michaelmross@cantab.net}}
+\begin{document}
+\maketitle
+\papermeta{Primary 11A51. Secondary 11A41, 11D09, 11D61, 11Y50, 11Y65.}{%
+Grimm's conjecture, largest prime factor, consecutive composite integers,
+consecutive smooth numbers, St{\o}rmer's problem, Pell equation, prime gaps.
+}
+
+\begin{abstract}
+For a block of consecutive composite integers, assign each member its largest prime factor.
+If the block has $k$ members and $s$ distinct largest prime factors, at least $k-s$ assignments must change
+before the labels become distinct prime divisors.
+\emph{Minimal repair} asks that exactly $k-s$ changes suffice.
+We prove that every block of at most $163$ consecutive composites admits minimal repair, at every height.
+Consequently every prime gap of width at most $164$ admits minimal repair, and in particular satisfies Grimm's conjecture.
+The proof reduces the statement to finitely many explicit computations:
+a complete enumeration of consecutive $151$-smooth integers by Lehmer's method,
+certified height bounds obtained by lattice reduction,
+published complete tables of $S$-unit and quadratic smooth values,
+and three direct verifications of individual prime gaps.
+Each computation is a stated algorithm with a correctness lemma and a reproducible output.
+As a by-product we obtain unconditional values of OEIS A002071 for the primes $101$ through $151$,
+which agree with the previously published values conditional on an effective $abc$ conjecture.
+\end{abstract}
+
+
+%=====================================================================
+\section{Statement}
+%=====================================================================
+
+For an integer $n>1$ let $\Pp(n)$ denote its largest prime factor.
+A \emph{block} is a set $C$ of consecutive composite integers, $k=\card{C}$, and $\diam C=\max C-\min C=k-1$.
+Write $\Pp(C)=\{\Pp(n):n\in C\}$ and $s=\card{\Pp(C)}$.
+An \emph{assignment} is an injective map $\varphi$ from $C$ to the primes with $\varphi(n)\mid n$ for every $n$.
+Grimm's conjecture \cite{Grimm} asserts that every block has an assignment.
+An assignment \emph{changes} $n$ if $\varphi(n)\neq \Pp(n)$.
+Members with equal largest prime factor must all but one change, so every assignment makes at least $k-s$ changes.
+
+\begin{definition}
+A block admits \emph{minimal repair} if it has an assignment making exactly $k-s$ changes.
+\end{definition}
+
+\begin{theorem}\label{thm:main}
+Every block of at most $163$ consecutive composite integers admits minimal repair.
+\end{theorem}
+
+\begin{corollary}\label{cor:gaps}
+Let $p<p'$ be consecutive primes with $p'-p\le 164$.
+Then the composites strictly between $p$ and $p'$ admit minimal repair, and in particular satisfy Grimm's conjecture.
+\end{corollary}
+
+Theorem~\ref{thm:main} extends the short-block theorem of \cite{RossMR}, which covers blocks of at most $101$ composites.
+The proof is \emph{by algorithm}: Sections~\ref{sec:alg-pell}--\ref{sec:alg-gap} state five algorithms,
+each with a lemma asserting what its output certifies, and Section~\ref{sec:proof} combines the outputs.
+Section~\ref{sec:record} records the computations, their checks against independent sources, and their reproducibility.
+
+\begin{remark}[Status of the claims]
+Theorem~\ref{thm:main} is a computer-assisted theorem.
+It depends on the correctness of the cited published tables and prior results (Section~\ref{sec:inputs}),
+and on the correct execution of the algorithms below, whose outputs have been cross-checked as described in Section~\ref{sec:record}.
+Statements labelled \emph{observation} are measured facts about the computations and are not used in the proof.
+\end{remark}
+
+%=====================================================================
+\section{Preliminaries}
+%=====================================================================
+
+\begin{lemma}[Matching form]\label{lem:matching}
+Let $\Gamma_C$ be the bipartite graph joining each $n\in C$ to $\Pp(n)$ and to every prime $p\mid n$ with $p\notin\Pp(C)$.
+Then $C$ admits minimal repair if and only if $\Gamma_C$ has a matching saturating $C$.
+In every minimal repair, each class $\{n\in C:\Pp(n)=q\}$ keeps exactly one member unchanged, and every changed member receives a prime outside $\Pp(C)$.
+\end{lemma}
+
+\begin{proof}
+In a minimal repair exactly $s$ members are unchanged.
+Unchanged members carry distinct labels from $\Pp(C)$, so each class keeps exactly one, and all of $\Pp(C)$ is used by unchanged members.
+Hence changed members use primes outside $\Pp(C)$, and the assignment is a saturating matching of $\Gamma_C$.
+Conversely, given a saturating matching, if some $q\in\Pp(C)$ is unused then every member of its class is matched outside $\Pp(C)$;
+rematch one of them to $q$.
+Repeating, every class prime is used, so exactly $s$ members are unchanged.
+\end{proof}
+
+\begin{lemma}[Restriction]\label{lem:restriction}
+If a prime gap $G$ admits minimal repair, so does every block $C\subseteq G$.
+\end{lemma}
+
+\begin{proof}
+Take a minimal repair $\varphi$ of $G$.
+By Lemma~\ref{lem:matching} its changed labels lie outside $\Pp(G)$.
+Restrict $\varphi$ to $C$.
+For each class of $C$ whose unchanged representative in $G$ lies outside $C$, reset one member of that class in $C$ to its largest prime factor.
+The reset label was used in $G$ only by the removed representative, and changed labels avoid $\Pp(G)$, so the result is injective.
+Each class of $C$ now has exactly one unchanged member, giving $\card{C}-\card{\Pp(C)}$ changes.
+\end{proof}
+
+\begin{lemma}[Shape of a repeated pair]\label{lem:shape}
+If $n<n'$ and $\Pp(n)=\Pp(n')=q$, then $q\mid d:=n'-n$.
+Writing $h=d/q$, one has $n=qu$ and $n'=q(u+h)$ with $u$ and $u+h$ both $q$-smooth.
+In particular $q=d$ when $d$ is prime, and $q\le d/2$ when $d$ is composite.
+\end{lemma}
+
+\begin{proof}
+Both $n$ and $n'$ are divisible by $q$, and their cofactors have no prime factor exceeding $q$.
+\end{proof}
+
+Let $g=\gcd(u,h)$, $x=u/g$ and $h'=h/g$.
+Then $x$ and $x+h'$ are coprime $q$-smooth integers and $g$ is $q$-smooth.
+Conversely every coprime $q$-smooth solution of $z-x=h'$, with $h'\mid h$ and $h/h'$ $q$-smooth, gives such a pair.
+This reduces a composite separation $d$ to the \emph{primitive problems} $(q,h')$ with $q\mid d$, $q<d$, $h'\mid d/q$.
+
+%=====================================================================
+\section{Inputs from prior work and the literature}\label{sec:inputs}
+%=====================================================================
+
+\begin{enumerate}[label=\textbf{(I\arabic*)},leftmargin=*]
+\item\label{in:thm1} \emph{Separation at most $100$} \cite[Theorem~1]{RossMR}.
+Every prime gap containing a repeated pair at separation at most $100$ admits minimal repair.
+(There are exactly $847$ such gaps, listed with optimal assignments.)
+\item\label{in:census} \emph{Census below $10^{15}$} \cite{RossMR}.
+Every prime gap whose left endpoint is below $10^{15}$ admits minimal repair.
+\item\label{in:brackets} \emph{Power-of-two brackets} \cite{RossMR}.
+For $2\le j\le 1345$, $2^j$ lies strictly between two primes $r<r'$ such that no two integers in $(r,r')$ share a largest prime factor.
+\item\label{in:lehmer} \emph{Lehmer's height bound} \cite[Theorem~7]{Lehmer}.
+If $S(S+1)$ has all prime factors among primes whose product is $P$ and whose largest element is $q$, then
+$\log S<M\,(2+\log 8P)\sqrt{2P}-\log 4$ with $M=\max\bigl(3,\tfrac{q+1}{2}\bigr)$.
+\item\label{in:ln} \emph{Luca--Najman} \cite{LucaNajman,LucaNajmanErr}.
+The complete corrected list of $x\ge2$ with $\Pp(x^2-1)\le 97$: $13{,}374$ odd and $2{,}849$ even values.
+\item\label{in:vkm} \emph{von K\"anel--Matschke} \cite{VKM,VKMdata}.
+The complete list of primitive solutions of $a+b=c$ in positive integers with $\Pp(abc)\le 53$: $1{,}663{,}449$ triples.
+\item\label{in:sw} \emph{Deterministic Miller--Rabin} \cite{SorensonWebster}.
+Strong Miller--Rabin to the thirteen prime bases $2,\dots,41$ proves primality below $3{,}317{,}044{,}064{,}679{,}887{,}385{,}961{,}981$.
+\end{enumerate}
+
+%=====================================================================
+\section{Algorithm A: complete enumeration of consecutive smooth pairs}\label{sec:alg-pell}
+%=====================================================================
+
+Let $Q$ be prime and $L(Q)=\{b\ge1: b(b+1)\text{ is }Q\text{-smooth}\}$.
+
+\begin{lemma}[Lehmer's correspondence \cite{Lehmer}]\label{lem:lehmer}
+For $b\in L(Q)$ put $X=2b+1$.
+Then $X^2-1=4b(b+1)=DY^2$ with $D>1$ squarefree and $Q$-smooth, and $X+Y\sqrt D=\varepsilon_D^{\,k}$ for some $k\ge1$,
+where $\varepsilon_D=x_1+y_1\sqrt D$ is the fundamental solution of $x^2-Dy^2=1$.
+\end{lemma}
+
+\begin{algo}[\texttt{pell\_sweep}]\label{alg:pell}
+Input $Q$ and a cap $2^c$.
+For every squarefree $Q$-smooth $D>1$ (there are $2^{\pi(Q)}-1$):
+expand $\sqrt D$ by the standard recurrence $a_n=\lfloor(\lfloor\sqrt D\rfloor+m_n)/Q_n\rfloor$, $m_{n+1}=a_nQ_n-m_n$,
+$Q_{n+1}=Q_{n-1}+a_n(m_n-m_{n+1})$, with convergent numerators $p_n$.
+Stop at the first $n$ with $p_n\ge 2^c$ (no output for this $D$), or the first $n$ with $Q_{n+1}=1$.
+In the second case $p_n^2-Dq_n^2=(-1)^{n+1}$; set $F=p_n$ or $F=2p_n^2+1$ accordingly,
+generate $X_1=F$, $X_{k+1}=2FX_k-X_{k-1}$ ($X_0=1$) while $X_k<2^c$,
+and output $b=(X_k-1)/2$ for each odd $X_k$ with $b$ and $b+1$ both $Q$-smooth.
+\end{algo}
+
+\begin{lemma}\label{lem:pell-correct}
+If every $b\in L(Q)$ satisfies $2b+1<2^c$, Algorithm~\ref{alg:pell} outputs exactly $L(Q)$.
+\end{lemma}
+
+\begin{proof}
+Every output is checked to lie in $L(Q)$.
+Conversely let $b\in L(Q)$ and $D,k$ as in Lemma~\ref{lem:lehmer}.
+The convergents with norm $\pm1$ are exactly those with $Q_{n+1}=1$, the first occurring at the end of the first period;
+it yields $\varepsilon_D$ or its square root of norm $-1$, so $F=x_1$.
+Numerators increase, so if the expansion stops because $p_n\ge 2^c$ before the period ends then $x_1\ge 2^c$, contradicting $X=x_k\ge x_1$ and $X<2^c$.
+Hence the period is reached, and $X=X_k$ is generated and tested.
+\end{proof}
+
+\paragraph{Implementation.}
+The program \texttt{pell\_sweep.c} (C with GMP) keeps $m_n,Q_n,a_n$ as exact $128$-bit integers.
+Since $0\le m_n<\sqrt D$, $0<Q_n<2\sqrt D$ and $a_nQ_n\le\lfloor\sqrt D\rfloor+m_n$, all intermediate values are below $2^{127}$ when $\sqrt D<2^{124}$, which holds for $Q\le 181$; the program aborts otherwise.
+The recurrence for $Q_{n+1}$ avoids $D$ itself.
+The numerator $p_n$ is tracked in double precision only to decide $p_n\ge2^c$.
+For positive recurrences of this form the relative error after $n$ steps is at most $3(n+1)2^{-53}<10^{-12}$ for $n<8192$,
+so the program treats $p_n\ge 2^c$ as decided only outside a relative band of width $10^{-9}$ about $2^c$ and resolves the band exactly with GMP.
+When the period ends, $p_n$ and $q_n$ are recomputed exactly from the stored partial quotients, and $D\mid F^2-1$ is asserted.
+The same run also outputs every even $X_k$ with $X_k\pm1$ both $Q$-smooth.
+Kernels are processed in $2^{13}$ chunks, which can be split into restartable parts.
+
+%=====================================================================
+\section{Algorithm B: certified height bounds}\label{sec:alg-height}
+%=====================================================================
+
+\begin{algo}[\texttt{height\_bound}]\label{alg:height}
+Let $p_1,\dots,p_N$ be the primes up to $Q$ and $H$ an upper bound for $\log_2(a+1)$, $a\in L(Q)$.
+For a scale $2^K$ put $t_i=\lfloor 2^K\log p_i\rfloor$ and let $\Lambda_K\subset\mathbb Z^{N+1}$ be spanned by the rows $(e_i,t_i)$.
+Reduce the basis by LLL \cite{LLL}, verify that the reduced basis is $UB$ with $U$ integral and $\det U=\pm1$,
+compute the leading Gram determinants $d_i$ exactly by fraction-free elimination, and accept $K$ if
+\[
+\min_i \lfloor d_i/d_{i-1}\rfloor \;>\; 4H^2+(4H+1)^2 .
+\]
+Start from $H$ given by \ref{in:lehmer}; after accepting $K$ replace $H$ by $K$ and repeat.
+\end{algo}
+
+\begin{lemma}\label{lem:height}
+If $K$ is accepted, every $a\in L(Q)$ satisfies $a<2^K$.
+\end{lemma}
+
+\begin{proof}
+Suppose $a\ge2^K$ and put $e_p=v_p(a+1)-v_p(a)$.
+Then $0<\sum e_p\log p=\log(1+1/a)\le 2^{-K}$ and $\sum|e_p|\le\log_2a+\log_2(a+1)\le 2H$.
+The lattice vector $v=(e,\sum e_pt_p)$ is nonzero and satisfies $|\sum e_pt_p|\le\sum|e_p|+1\le 4H+1$, so $|v|^2\le 4H^2+(4H+1)^2$.
+Every nonzero vector of $\Lambda_K$ has squared length at least $\min_i d_i/d_{i-1}$, the minimum squared Gram--Schmidt length of any basis.
+\end{proof}
+
+\begin{table}[h]
+\centering
+\caption{Certified height bounds. Stage scales $2^K$; the last column is the conclusion $a<2^K$.}
+\label{tab:height}
+\begin{tabular}{rrrrl}
+\toprule
+$Q$ & $N$ & $M$ in \ref{in:lehmer} & Lehmer: $H<$ & accepted scales $K$ \\
+\midrule
+113 & 30 & 57 & $2^{91}$ & $3005,\ 510,\ \mathbf{420}$\\
+137 & 33 & 69 & $2^{102}$ & $3648,\ 561,\ 495,\ \mathbf{462}$\\
+151 & 36 & 76 & $2^{113}$ & $4358,\ 648,\ \mathbf{540}$\\
+199 & 46 & 100 & $2^{152}$ & $7307,\ 828,\ \mathbf{690}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Correction]
+A preliminary run of Algorithm~\ref{alg:height} used $M=57$, the value for $q=113$, at every $Q$.
+With the correct $M=\max(3,(q+1)/2)$ the first accepted scale increases (for example from $3448$ to $3648$ at $Q=137$),
+but every subsequent stage and every final bound in Table~\ref{tab:height} is unchanged.
+\end{remark}
+
+%=====================================================================
+\section{Algorithm C: composite separations}\label{sec:alg-comp}
+%=====================================================================
+
+\begin{algo}[\texttt{composite\_check}]\label{alg:comp}
+For each composite $d\in[101,162]$ and prime $q\mid d$, $q<d$:
+if $q=2$, there is nothing to list (Lemma~\ref{lem:comp}).
+Otherwise, for each $h'\mid h=d/q$ with $h/h'$ $q$-smooth, list the coprime $q$-smooth solutions of $z-x=h'$:
+from \ref{in:ln} (odd entries, $x=(X-1)/2$) when $h'=1$;
+from \ref{in:ln} (even entries, $x=X-1$) when $h'=2$;
+from \ref{in:vkm}, as the triples having $h'$ as a summand, when $h'\ge3$.
+Form the candidate pair $(qgx,\,qg(x+h'))$, $g=h/h'$.
+Classify each candidate: lower member prime; a prime strictly between the members; or neither (a \emph{same-gap pair}).
+For each same-gap pair determine the enclosing gap.
+\end{algo}
+
+\begin{lemma}\label{lem:comp}
+Every repeated pair at a composite separation $d\in[101,162]$ inside a prime gap is a same-gap pair of Algorithm~\ref{alg:comp}.
+\end{lemma}
+
+\begin{proof}
+If $q=2$ both members are powers of two with ratio at least $2$, and Bertrand's postulate puts a prime between them.
+For $q\ge3$ Lemma~\ref{lem:shape} gives $q\le81$, so $h'\in\{1,2\}$ is covered by \ref{in:ln}.
+If $h'\ge3$ then $q\le d/3\le54$, so $q\le53$, and $h'\le 54$ has all prime factors at most $53$.
+The triple $(x,h',x+h')$ therefore lies in \ref{in:vkm}.
+\end{proof}
+
+%=====================================================================
+\section{Algorithm D: competing prime-separation pairs}\label{sec:alg-pair}
+%=====================================================================
+
+By Lemma~\ref{lem:shape}, a repeated pair at a prime separation $q\in[101,162]$ is $(qb,q(b+1))$ with $b\in L(q)$.
+
+\begin{algo}[\texttt{pair\_check}]\label{alg:pair}
+For each pair of primes $101\le q_1<q_2\le162$, each $b_1\in L(q_1)$ and each
+$\delta\in[q_2-162,\,162-q_1]\setminus\{0,q_2-q_1\}$ with $q_2\mid q_1b_1-\delta$:
+put $b_2=(q_1b_1-\delta)/q_2$ and keep the four-member pattern $\{q_1b_1,q_1(b_1+1),q_2b_2,q_2(b_2+1)\}$ if $b_2\in L(q_2)$.
+For each kept pattern, test whether a member is prime or a prime lies strictly inside its span.
+\end{algo}
+
+\begin{lemma}\label{lem:pair}
+Two classes at distinct prime separations $q_1<q_2$ inside a block of diameter at most $162$ form a pattern kept by Algorithm~\ref{alg:pair}.
+\end{lemma}
+
+\begin{proof}
+With $\delta=q_1b_1-q_2b_2$, both pairs fit in a window of diameter at most $162$ exactly when $q_2-162\le\delta\le 162-q_1$.
+The values $\delta=0$ and $\delta=q_2-q_1$ would give one integer two largest prime factors.
+The anchor list $L(q_1)$ is complete because $q_1\le151$, and $b_2\in L(q_2)$ is tested directly.
+\end{proof}
+
+%=====================================================================
+\section{Algorithm E: direct repair of an explicit gap}\label{sec:alg-gap}
+%=====================================================================
+
+\begin{algo}[\texttt{gap\_repair}]\label{alg:gap}
+Given primes $p<p'$ (certified by \ref{in:sw}) with no prime between them, factor every interior integer completely,
+build $\Gamma_G$ and search for a saturating matching by augmenting paths.
+\end{algo}
+
+By Lemma~\ref{lem:matching}, a saturating matching proves that the gap admits minimal repair.
+
+%=====================================================================
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+%=====================================================================
+
+The computations of Section~\ref{sec:record} give:
+\begin{enumerate}[label=(C\arabic*),leftmargin=*]
+\item\label{c:pell} $L(151)$ has exactly $86{,}125$ elements (Algorithm~\ref{alg:pell} with cap $2^{542}$, valid by Lemma~\ref{lem:pell-correct} and $a<2^{540}$ from Table~\ref{tab:height}).
+\item\label{c:comp} Algorithm~\ref{alg:comp} lists $51{,}405$ candidates.
+Of these, $49$ have a prime lower member, $51{,}334$ have a prime strictly between the members, and $22$ are same-gap pairs.
+Nineteen of the same-gap pairs lie in gaps with left endpoint below $10^{15}$. The other three lie in the gaps
+\begin{gather*}
+G_{118}=(1328602873661153,\ 1328602873661309),\\
+G_{134}=(4272905011608029,\ 4272905011608253),\\
+G_{158}=(5476254305738039,\ 5476254305738269),
+\end{gather*}
+at separations $118$, $134$ and $158$.
+\item\label{c:gap} Algorithm~\ref{alg:gap} proves minimal repair for $G_{118}$, $G_{134}$ and $G_{158}$.
+Each has exactly one repeated class,
+\begin{gather*}
+\{1328602873661162,\ 1328602873661280\}\quad(\Pp=59),\\
+\{4272905011608064,\ 4272905011608198\}\quad(\Pp=67),\\
+\{5476254305738062,\ 5476254305738220\}\quad(\Pp=79),
+\end{gather*}
+and changing the first member of the class to the prime $2$ suffices.
+\item\label{c:pair} Algorithm~\ref{alg:pair}, over all $66$ prime pairs, keeps $21{,}377$ patterns.
+Each has a prime member ($36$) or a prime strictly inside its span ($21{,}341$).
+\end{enumerate}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $C$ be a block with $\diam C\le162$, inside the prime gap $G$.
+If $G$ admits minimal repair, so does $C$ by Lemma~\ref{lem:restriction}.
+This covers gaps beginning below $10^{15}$ \ref{in:census}, gaps containing a repeated pair at separation at most $100$ \ref{in:thm1},
+and $G_{118}$, $G_{134}$, $G_{158}$ by \ref{c:gap}.
+Assume none of these applies.
+Then every repeated pair in $C$ has separation $d\in[101,162]$.
+
+\emph{No composite separations.}
+A repeated pair at composite $d$ would be a same-gap pair of Algorithm~\ref{alg:comp} (Lemma~\ref{lem:comp}),
+but by \ref{c:comp} all of those lie in gaps already excluded.
+
+\emph{At most one class.}
+Every repeated pair therefore has prime separation $q\in\{101,\dots,157\}$ and equals $(qb,q(b+1))$.
+Three multiples of $q$ span at least $2q>162$, so each class has at most two members.
+Two classes would form a pattern kept by Algorithm~\ref{alg:pair} (Lemma~\ref{lem:pair}),
+whose span lies in the composite block $C$ and whose members are composite, contradicting \ref{c:pair}.
+
+\emph{One class.}
+If $C$ has no repeated class, $\varphi=\Pp$ makes $0=k-s$ changes.
+Otherwise the class is $\{qb,q(b+1)\}$ and $k-s=1$.
+One member, $e$, is even.
+If $2\notin\Pp(C)$, set $\varphi(e)=2$ and $\varphi=\Pp$ elsewhere; this is injective and makes one change.
+If $2\in\Pp(C)$, then $C$ contains a power $2^j$ with $j\ge2$.
+Since $b\in L(157)\subseteq L(199)$, Table~\ref{tab:height} gives $b<2^{690}$, so every member of $C$ is below $157(2^{690}+1)+162<2^{698}$ and $j\le697$.
+By \ref{in:brackets}, $C\subseteq(r,r')$ for the bracket of $2^j$, which contains no repeated largest prime factor, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:gaps}]
+A gap of width at most $164$ contains at most $163$ composites.
+\end{proof}
+
+\begin{remark}
+The argument does not need the bound $10^{15}$ for the prime-separation step:
+every pattern of \ref{c:pair} has all members below $1.7\times10^{10}$ (observation).
+\end{remark}
+
+%=====================================================================
+\section{Computational record}\label{sec:record}
+%=====================================================================
+
+\subsection{Enumerations}
+Table~\ref{tab:sweeps} lists the runs of Algorithm~\ref{alg:pell}.
+Convergent counts include the cap-crossing step of each kernel that reaches the cap.
+The $97$-, $101$- and $109$-smooth runs use the cap $2^{641}$, which is valid because Table~\ref{tab:height} gives $a<2^{420}$ already for $Q=113$.
+
+\begin{table}[h]
+\centering
+\caption{Runs of Algorithm~\ref{alg:pell}.}
+\label{tab:sweeps}
+\begin{tabular}{rrrrrr}
+\toprule
+$Q$ & kernels & convergents & $\card{L(Q)}$ & even $X$ & cap \\
+\midrule
+97 & 33{,}554{,}431 & 11{,}881{,}720{,}811 & 13{,}374 & 2{,}849 & $2^{641}$\\
+101 & 67{,}108{,}863 & 23{,}796{,}150{,}787 & 16{,}167 & 3{,}416 & $2^{641}$\\
+109 & 536{,}870{,}911 & 189{,}929{,}131{,}595 & 27{,}949 & 5{,}868 & $2^{641}$\\
+137 & 8{,}589{,}934{,}591 & 2{,}123{,}757{,}396{,}611 & 54{,}150 & 11{,}371 & $2^{464}$\\
+151 & 68{,}719{,}476{,}735 & 19{,}912{,}191{,}492{,}696 & 86{,}125 & 18{,}039 & $2^{542}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The $137$-smooth run took $4.64$ hours on four threads in $16$ restartable parts.
+Of its $8{,}589{,}934{,}591$ kernels, $1{,}848{,}382$ reached the end of their period below the cap, and $18$ required the exact cap test.
+The $151$-smooth run took $42.34$ hours on four threads in $64$ restartable parts.
+Of its $68{,}719{,}476{,}735$ kernels, $3{,}556{,}599$ reached the end of their period below the cap, and $132$ required the exact cap test.
+The largest element of $L(151)$ is already the largest element of $L(137)$:
+\[
+124225935845233319439173=13^6\cdot17\cdot37\cdot53\cdot67\cdot79\cdot83\cdot101\cdot127\cdot137,
+\]
+with successor $2\cdot3^4\cdot7\cdot19^2\cdot23^2\cdot29\cdot31\cdot47\cdot97^2\cdot113^3$.
+The two output lists of the $151$-smooth run, sorted with one value per line, have SHA-256 digests
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+$L(151)$: & \texttt{d0d7204f1968c3aa7bfd470b9247cbfe74d5ee20be964a7f572d534ca4f499fa}\\
+even $X$: & \texttt{cba2dd8f16ff9fdbfa509f79a3f98c0e39381ccf65b4a53a0f206778ec8fce9b}
+\end{tabular}
+\end{center}
+
+\subsection{Independent checks}
+\begin{enumerate}[leftmargin=*]
+\item The $97$-smooth run reproduces both corrected Luca--Najman tables \ref{in:ln} exactly, with matching SHA-256 digests of the sorted values.
+The $97$-smooth parts of $L(151)$ and of its even records equal those tables as well.
+\item The $101$-smooth run reproduces three figures of an earlier unpublished computation by the author, made with an independent implementation:
+the count $16{,}167$; the largest element $9{,}591{,}468{,}737{,}351{,}909{,}375$;
+and the convergent count $23{,}729{,}670{,}339$, excluding cap-crossing steps.
+\item The $q$-smooth subsets of $L(137)$ for $q=101,103,107,109$ equal the $101$- and $109$-smooth runs exactly.
+The $137$-smooth subset of $L(151)$, with its even records, equals the $137$-smooth run exactly.
+\item The counts $\card{L(q)}$ for $q\le 151$ agree with OEIS A002071 \cite{A002071}: with the unconditional values through $q=83$,
+and with the values of Brown for $q=89,\dots,151$, which assume an effective $abc$ conjecture.
+\item Part $15$ of $16$ of the $137$-smooth run was repeated on a second machine with a different thread count.
+All counters and the output records agree exactly.
+The certificate $a<2^{540}$ of Algorithm~\ref{alg:height} at $Q=151$ was also reproduced on a second machine.
+\item Algorithms~\ref{alg:pair} and \ref{alg:comp} reproduce the author's earlier unpublished counts at diameters $103$ and $106$ and at separations $102$--$106$,
+including the four same-gap pairs at separation $106$.
+\item Algorithms~\ref{alg:comp}, \ref{alg:pair} and \ref{alg:gap} were implemented a second time, from the statements in this note and without reference to the first programs.
+The second implementation reproduces every count of the first at diameter $148$:
+$38{,}033$ candidates and $18$ same-gap pairs at separations $101$--$148$, $9{,}548$ patterns, and the repairs of $G_{118}$ and $G_{134}$.
+It also reproduces the $1{,}657$ patterns at diameter $126$.
+At diameter $162$ the two implementations give identical outputs, the counts of Section~\ref{sec:proof}.
+\item The $19$ same-gap pairs below $10^{15}$ in \ref{c:comp} all appear in the census list of repeated pairs of \cite{RossMR}.
+\item Every element of $L(151)$ and every even record is re-verified to be smooth when the parts are merged.
+\end{enumerate}
+
+\subsection{Unconditional values of A002071 and A002072}
+Table~\ref{tab:oeis} gives the counts obtained here.
+The values for $n=24,25$ also follow from \ref{in:ln}.
+The largest element of $L(p_n)$ is the term $n$ of A002072 \cite{A002072}.
+It is $19316158377073923834000$ for $n=27,\dots,32$ and $124225935845233319439173$ for $n=33,\dots,36$, and these terms are now unconditional as well.
+
+\begin{table}[h]
+\centering
+\caption{$a(n)=\card{L(p_n)}$, the number of $x\ge1$ with $x(x+1)$ $p_n$-smooth.}
+\label{tab:oeis}
+\begin{tabular}{rrrrrrrr}
+\toprule
+$n$ & 24 & 25 & 26 & 27 & 28 & 29 & 30\\
+$p_n$ & 89 & 97 & 101 & 103 & 107 & 109 & 113\\
+$a(n)$ & 11134 & 13374 & 16167 & 19507 & 23367 & 27949 & 33233\\
+\midrule
+$n$ & 31 & 32 & 33 & 34 & 35 & 36 & \\
+$p_n$ & 127 & 131 & 137 & 139 & 149 & 151 & \\
+$a(n)$ & 39283 & 46166 & 54150 & 63428 & 74007 & 86125 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Reproducibility}
+The repository accompanying this note contains the programs, the complete lists $L(109)$, $L(137)$ and $L(151)$ with digests,
+the per-part summaries, the outputs of Algorithms~\ref{alg:height}--\ref{alg:gap},
+and the second implementation of Algorithms~\ref{alg:comp}--\ref{alg:gap}.
+The von K\"anel--Matschke tables are fetched from their authors' repository rather than redistributed.
+
+%=====================================================================
+\section{Scope}\label{sec:scope}
+%=====================================================================
+
+The work is organized by primes, not by separations.
+Composite separations up to $200$ reduce, except for $177$ and $183$, to the tables \ref{in:ln} and \ref{in:vkm} and to $L(101)$,
+and single prime-separation pairs are handled uniformly by the parity argument.
+Only competing prime-separation pairs require new enumerations: a complete list $L(Q)$ settles every diameter below the second prime after $Q$.
+The next lists would reach diameter $166$ with $Q=157$ and diameter $172$ with $Q=163$.
+The cost of $L(Q)$ is about $2^{\pi(Q)}$ continued-fraction expansions.
+On one machine with four threads, the runs took $4.64$ hours for $Q=137$ and $42.34$ hours for $Q=151$ (observation).
+Each further prime doubles the number of kernels.
+No version uniform in the diameter can be expected from this method:
+minimal repair for every prime gap would imply Grimm's conjecture, which implies $p_{n+1}-p_n\ll(p_n/\log p_n)^{1/2}$ \cite{ErdosSelfridge}.
+
+%=====================================================================
+\begin{thebibliography}{99}
+\bibitem{A002071} OEIS Foundation, \emph{Sequence A002071}, The On-Line Encyclopedia of Integer Sequences, \url{https://oeis.org/A002071}.
+\bibitem{A002072} OEIS Foundation, \emph{Sequence A002072}, The On-Line Encyclopedia of Integer Sequences, \url{https://oeis.org/A002072}.
+\bibitem{ErdosSelfridge} P.~Erd\H{o}s and J.~L.~Selfridge, Some problems on the prime factors of consecutive integers~II, \emph{Proc. Washington State Univ. Conf. on Number Theory} (1971), 13--21.
+\bibitem{Grimm} C.~A.~Grimm, A conjecture on consecutive composite numbers, \emph{Amer. Math. Monthly} \textbf{76} (1969), 1126--1128.
+\bibitem{LLL} A.~K.~Lenstra, H.~W.~Lenstra and L.~Lov\'asz, Factoring polynomials with rational coefficients, \emph{Math. Ann.} \textbf{261} (1982), 515--534.
+\bibitem{Lehmer} D.~H.~Lehmer, On a problem of St{\o}rmer, \emph{Illinois J. Math.} \textbf{8} (1964), 57--79.
+\bibitem{LucaNajman} F.~Luca and F.~Najman, On the largest prime factor of $x^2-1$, \emph{Math. Comp.} \textbf{80} (2011), 429--435.
+\bibitem{LucaNajmanErr} F.~Luca and F.~Najman, Errata to ``On the largest prime factor of $x^2-1$'', \emph{Math. Comp.} \textbf{83} (2014), 337, doi:10.1090/S0025-5718-2013-02696-8.
+\bibitem{RossMR} M.~M.~Ross, Minimal repair of largest prime factors in Grimm's conjecture, Zenodo (2026), doi:10.5281/zenodo.24700137.
+\bibitem{SorensonWebster} J.~Sorenson and J.~Webster, Strong pseudoprimes to twelve prime bases, \emph{Math. Comp.} \textbf{86} (2017), 985--1003.
+\bibitem{VKM} R.~von K\"anel and B.~Matschke, Solving $S$-unit, Mordell, Thue, Thue--Mahler and generalized Ramanujan--Nagell equations via the Shimura--Taniyama conjecture, arXiv:1605.06079.
+\bibitem{VKMdata} R.~von K\"anel and B.~Matschke, data for \cite{VKM}, \url{https://github.com/bmatschke/solving-classical-diophantine-equations}.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,15 @@
+gap (1328602873661153, 1328602873661309): 155 composites, 154 distinct largest primes, needed changes 1
+  class 59: 1328602873661162 = 2*11^3*19*23^4*37*43*59, 1328602873661280 = 2^5*3^2*5*7*31^4*41*59^2
+perfect matching: True; changes: 1 -> 1328602873661162->2
+MINIMAL REPAIR OK
+
+gap (4272905011608029, 4272905011608253): 223 composites, 222 distinct largest primes, needed changes 1
+  class 67: 4272905011608064 = 2^9*13*19*23*29^4*31*67, 4272905011608198 = 2*3^9*7*37*41^2*61^2*67
+perfect matching: True; changes: 1 -> 4272905011608064->2
+MINIMAL REPAIR OK
+
+gap (5476254305738039, 5476254305738269): 229 composites, 228 distinct largest primes, needed changes 1
+  class 79: 5476254305738062 = 2*7^2*11^4*17*29*43^2*53*79, 5476254305738220 = 2^2*3^5*5*37*47^4*79^2
+perfect matching: True; changes: 1 -> 5476254305738062->2
+MINIMAL REPAIR OK
+

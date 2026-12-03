@@ -1,0 +1,70 @@
+lists: 86125 consecutive 151-smooth pairs, 18039 even X
+S-unit table: 1663449 triples, primes up to 53
+
+Algorithm C: composite separations 101..148
+  d=102: candidates 173, lower prime 1, separated 172, same gap 0
+  d=104: candidates 113, lower prime 1, separated 112, same gap 0
+  d=105: candidates 56, lower prime 2, separated 54, same gap 0
+  d=106: candidates 2344, lower prime 1, separated 2339, same gap 4
+  d=108: candidates 6, lower prime 0, separated 6, same gap 0
+  d=110: candidates 78, lower prime 1, separated 77, same gap 0
+  d=111: candidates 859, lower prime 1, separated 858, same gap 0
+  d=112: candidates 39, lower prime 0, separated 39, same gap 0
+  d=114: candidates 268, lower prime 1, separated 267, same gap 0
+  d=115: candidates 355, lower prime 2, separated 353, same gap 0
+  d=116: candidates 499, lower prime 1, separated 498, same gap 0
+  d=117: candidates 114, lower prime 1, separated 113, same gap 0
+  d=118: candidates 2978, lower prime 1, separated 2976, same gap 1
+  d=119: candidates 182, lower prime 2, separated 180, same gap 0
+  d=120: candidates 25, lower prime 1, separated 24, same gap 0
+  d=121: candidates 61, lower prime 1, separated 60, same gap 0
+  d=122: candidates 3777, lower prime 1, separated 3773, same gap 3
+  d=123: candidates 1137, lower prime 1, separated 1134, same gap 2
+  d=124: candidates 694, lower prime 1, separated 692, same gap 1
+  d=125: candidates 15, lower prime 0, separated 15, same gap 0
+  d=126: candidates 47, lower prime 0, separated 47, same gap 0
+  d=128: candidates 0, lower prime 0, separated 0, same gap 0
+  d=129: candidates 1505, lower prime 1, separated 1503, same gap 1
+  d=130: candidates 127, lower prime 2, separated 125, same gap 0
+  d=132: candidates 77, lower prime 0, separated 77, same gap 0
+  d=133: candidates 269, lower prime 2, separated 267, same gap 0
+  d=134: candidates 4753, lower prime 1, separated 4750, same gap 2
+  d=135: candidates 22, lower prime 0, separated 22, same gap 0
+  d=136: candidates 177, lower prime 1, separated 176, same gap 0
+  d=138: candidates 395, lower prime 1, separated 394, same gap 0
+  d=140: candidates 58, lower prime 1, separated 57, same gap 0
+  d=141: candidates 1963, lower prime 2, separated 1961, same gap 0
+  d=142: candidates 5899, lower prime 1, separated 5895, same gap 3
+  d=143: candidates 146, lower prime 2, separated 144, same gap 0
+  d=144: candidates 7, lower prime 0, separated 7, same gap 0
+  d=145: candidates 496, lower prime 2, separated 494, same gap 0
+  d=146: candidates 7338, lower prime 1, separated 7336, same gap 1
+  d=147: candidates 44, lower prime 0, separated 44, same gap 0
+  d=148: candidates 937, lower prime 1, separated 936, same gap 0
+  total: candidates 38033, lower prime 38, separated 37977, same gap 18
+  same gap: d=106 q=53 h'=1 (1567337094, 1567337200) in (1567337087, 1567337207): gap below 1e15, pair in the census (I2)
+  same gap: d=106 q=53 h'=1 (6732425700, 6732425806) in (6732425699, 6732425807): gap below 1e15, pair in the census (I2)
+  same gap: d=106 q=53 h'=1 (39247162394, 39247162500) in (39247162393, 39247162519): gap below 1e15, pair in the census (I2)
+  same gap: d=106 q=53 h'=1 (24964499773224, 24964499773330) in (24964499773193, 24964499773351): gap below 1e15, pair in the census (I2)
+  same gap: d=118 q=59 h'=1 (1328602873661162, 1328602873661280) in (1328602873661153, 1328602873661309): above 1e15: Algorithm E
+  same gap: d=122 q=61 h'=1 (1778265900, 1778266022) in (1778265889, 1778266027): gap below 1e15, pair in the census (I2)
+  same gap: d=122 q=61 h'=1 (3156401934, 3156402056) in (3156401929, 3156402061): gap below 1e15, pair in the census (I2)
+  same gap: d=122 q=61 h'=2 (13639299453, 13639299575) in (13639299451, 13639299593): gap below 1e15, pair in the census (I2)
+  same gap: d=123 q=41 h'=1 (314983812, 314983935) in (314983807, 314983943): gap below 1e15, pair in the census (I2)
+  same gap: d=123 q=41 h'=1 (37996640325, 37996640448) in (37996640317, 37996640453): gap below 1e15, pair in the census (I2)
+  same gap: d=124 q=31 h'=1 (3826020, 3826144) in (3826019, 3826157): gap below 1e15, pair in the census (I2)
+  same gap: d=129 q=43 h'=1 (46006818, 46006947) in (46006769, 46006967): gap below 1e15, pair in the census (I2)
+  same gap: d=134 q=67 h'=1 (14645113930, 14645114064) in (14645113919, 14645114137): gap below 1e15, pair in the census (I2)
+  same gap: d=134 q=67 h'=1 (4272905011608064, 4272905011608198) in (4272905011608029, 4272905011608253): above 1e15: Algorithm E
+  same gap: d=142 q=71 h'=1 (1030298750, 1030298892) in (1030298729, 1030298903): gap below 1e15, pair in the census (I2)
+  same gap: d=142 q=71 h'=1 (63052465048, 63052465190) in (63052465043, 63052465237): gap below 1e15, pair in the census (I2)
+  same gap: d=142 q=71 h'=1 (635433872015306, 635433872015448) in (635433872015303, 635433872015473): gap below 1e15, pair in the census (I2)
+  same gap: d=146 q=73 h'=1 (5498764128, 5498764274) in (5498764127, 5498764289): gap below 1e15, pair in the census (I2)
+
+Algorithm D: diameter 148, 36 prime pairs, 9548 patterns: prime member 18, prime inside 9530, no prime 0; largest member 12998250109
+
+Algorithm E:
+  (1328602873661153, 1328602873661309): k=155, s=154, repeated {59: [1328602873661162, 1328602873661280]}, changes {1328602873661162: 2}: MINIMAL REPAIR OK
+  (4272905011608029, 4272905011608253): k=223, s=222, repeated {67: [4272905011608064, 4272905011608198]}, changes {4272905011608064: 2}: MINIMAL REPAIR OK
+
+RESULT: all cases closed at diameter 148
