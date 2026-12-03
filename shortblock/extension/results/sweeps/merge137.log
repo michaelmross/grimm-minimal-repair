@@ -1,0 +1,14 @@
+Q=137 cap=2^464: 8589934591 kernels, 2123757396611 convergents (incl. the cap-crossing step), 1848382 periods below cap, 18 exact cap checks, 4.64 wall-hours summed over parts
+54150 consecutive pairs (largest lower member 124225935845233319439173), 11371 even X
+smooth137_pairs.txt: 54150 rows, numerical SHA-256 3e8597e70d9d87e2f880fb486ac9a5488db3043858a9aec338faa9fa37481cf2
+smooth137_evenX.txt: 11371 rows, numerical SHA-256 c4f18cb8689091303d574ee7e90a941a1003777a4be736aad028a5b8f94a245e
+  a(26) at 101: 16167   OEIS 16167 (unconditional) OK
+  a(27) at 103: 19507   OEIS 19507 (unconditional) OK
+  a(28) at 107: 23367   OEIS 23367 (unconditional) OK
+  a(29) at 109: 27949   OEIS 27949 (unconditional) OK
+  a(30) at 113: 33233   OEIS 33233 (abc-conditional) OK
+  a(31) at 127: 39283   OEIS 39283 (abc-conditional) OK
+  a(32) at 131: 46166   OEIS 46166 (abc-conditional) OK
+  a(33) at 137: 54150   OEIS 54150 (abc-conditional) OK
+109-smooth subset identical to data/smooth109_pairs.txt: True
+VALIDATION PASSED

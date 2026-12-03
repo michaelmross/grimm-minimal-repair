@@ -1,0 +1,17 @@
+Q=151 cap=2^542: 68719476735 kernels, 19912191492696 convergents (incl. the cap-crossing step), 3556599 periods below cap, 132 exact cap checks, 42.34 wall-hours summed over parts
+86125 consecutive pairs (largest lower member 124225935845233319439173), 18039 even X
+smooth151_pairs.txt: 86125 rows, numerical SHA-256 d0d7204f1968c3aa7bfd470b9247cbfe74d5ee20be964a7f572d534ca4f499fa
+smooth151_evenX.txt: 18039 rows, numerical SHA-256 cba2dd8f16ff9fdbfa509f79a3f98c0e39381ccf65b4a53a0f206778ec8fce9b
+  a(26) at 101: 16167   OEIS 16167 (unconditional) OK
+  a(27) at 103: 19507   OEIS 19507 (unconditional) OK
+  a(28) at 107: 23367   OEIS 23367 (unconditional) OK
+  a(29) at 109: 27949   OEIS 27949 (unconditional) OK
+  a(30) at 113: 33233   OEIS 33233 (abc-conditional) OK
+  a(31) at 127: 39283   OEIS 39283 (abc-conditional) OK
+  a(32) at 131: 46166   OEIS 46166 (abc-conditional) OK
+  a(33) at 137: 54150   OEIS 54150 (abc-conditional) OK
+  a(34) at 139: 63428   OEIS 63428 (abc-conditional) OK
+  a(35) at 149: 74007   OEIS 74007 (abc-conditional) OK
+  a(36) at 151: 86125   OEIS 86125 (abc-conditional) OK
+109-smooth subset identical to /home/micha/grimm-short-blocks/data/smooth109_pairs.txt: True
+VALIDATION PASSED

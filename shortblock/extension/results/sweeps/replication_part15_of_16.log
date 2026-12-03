@@ -1,0 +1,5 @@
+part 15/16 of the 137-smooth sweep, rerun on a second machine
+here:     Q=137 cap=464 part=15/16 top=13 threads=2 kernels=536870912 convergents=131192899843 period_below_cap=8788 ambiguous=1 twin_records=224 even_records=33 seconds=869.3
+original: Q=137 cap=464 part=15/16 top=13 threads=4 kernels=536870912 convergents=131192899843 period_below_cap=8788 ambiguous=1 twin_records=224 even_records=33 seconds=1063.2
+counters identical: kernels=536870912 convergents=131192899843 period_below_cap=8788 ambiguous=1 twin_records=224 even_records=33 
+records identical: 257 records

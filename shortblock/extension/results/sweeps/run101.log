@@ -1,0 +1,2 @@
+Q=101 primes=26 kernels=2^26-1 cap=2^641 threads=2 chunks=4096
+Q=101 kernels=67108863 convergents=23796150787 period_below_cap=628415 ambiguous=0 twin_records=16167 even_records=3416 seconds=178.7
