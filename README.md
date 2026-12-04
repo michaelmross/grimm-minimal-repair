@@ -1,6 +1,6 @@
 # Minimal Repair of Largest Prime Factors in Grimm’s Conjecture
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.1478554084-blue.svg)](https://doi.org/10.5281/zenodo.24808820)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24808820-blue.svg)](https://doi.org/10.5281/zenodo.24808820)
 
 This repository contains the reproducibility files for [*Minimal Repair of Largest Prime Factors in Grimm's Conjecture*](http://doi.org/10.5281/zenodo.24700137) (Michael M. Ross, 2026).
 
