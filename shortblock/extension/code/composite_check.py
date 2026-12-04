@@ -163,15 +163,12 @@ def main():
                 maxval = max(maxval, m2)
                 tot['cand'] += 1
                 if gmpy2.is_prime(m1):
-                    assert mr_proof(m1) is not False
+                    assert mr_proof(m1) is True
                     tot['lowprime'] += 1
                     continue
                 w = next((t for t in range(m1 + 1, m2) if gmpy2.is_prime(t)), None)
                 if w is not None:
-                    pr = mr_proof(w)
-                    assert pr is not False
-                    if pr is None:
-                        flagged.append(('witness above deterministic range', d, q, m1, w))
+                    assert mr_proof(w) is True
                     tot['sep'] += 1
                     continue
                 tot['same'] += 1
@@ -181,6 +178,7 @@ def main():
                 R = m2 + 1
                 while not gmpy2.is_prime(R):
                     R += 1
+                assert mr_proof(L) is True and mr_proof(R) is True
                 cert = ('census<1e15' if L < 10 ** 15 and (L, R) in census_gaps else
                         'Theorem 1 gap' if (L, R) in short_gaps else 'GAP_REPAIR NEEDED')
                 if cert == 'GAP_REPAIR NEEDED':

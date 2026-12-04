@@ -1,0 +1,6 @@
+Q=113: 30 primes, Matveev gives log2(u+2) < 2^245 (C ~ 2^236)
+  K=7425: min |b*|^2 ~ 2^493, need > 2^492: True (2.4s)
+  with H=7425: K=540 certifies (min |b*|^2 ~ 2^34)
+  with H=540: K=450 certifies (min |b*|^2 ~ 2^28)
+  with H=450: K=420 certifies (min |b*|^2 ~ 2^26)
+RESULT Q=113: odd Q-smooth u, u+2 satisfy u+2 <= 2^420

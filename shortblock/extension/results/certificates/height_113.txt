@@ -1,6 +1,6 @@
 Q=113: 30 primes, Lehmer with M=57 gives log2(a+1) < 2^91
-  K=2805: min |b*|^2 ~ 2^185, need > 2^186: False (0.5s)
-  K=3005: min |b*|^2 ~ 2^198, need > 2^186: True (0.5s)
+  K=2805: min |b*|^2 ~ 2^185, need > 2^186: False (0.6s)
+  K=3005: min |b*|^2 ~ 2^198, need > 2^186: True (0.7s)
   with H=3005: K=510 certifies (min |b*|^2 ~ 2^33)
   with H=510: K=420 certifies (min |b*|^2 ~ 2^26)
 RESULT Q=113: consecutive Q-smooth a, a+1 satisfy a < 2^420

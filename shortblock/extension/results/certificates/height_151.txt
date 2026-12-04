@@ -1,6 +1,6 @@
 Q=151: 36 primes, Lehmer with M=76 gives log2(a+1) < 2^113
-  K=4158: min |b*|^2 ~ 2^229, need > 2^230: False (1.4s)
-  K=4358: min |b*|^2 ~ 2^240, need > 2^230: True (1.4s)
+  K=4158: min |b*|^2 ~ 2^229, need > 2^230: False (1.8s)
+  K=4358: min |b*|^2 ~ 2^240, need > 2^230: True (2.0s)
   with H=4358: K=648 certifies (min |b*|^2 ~ 2^34)
   with H=648: K=540 certifies (min |b*|^2 ~ 2^28)
 RESULT Q=151: consecutive Q-smooth a, a+1 satisfy a < 2^540
