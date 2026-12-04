@@ -1,6 +1,6 @@
 # Minimal repair in short blocks: a proof by algorithm through diameter 162
 
-This repository accompanies the note [*Minimal Repair of Largest Prime Factors in Short Blocks: A Proof by Algorithm through Diameter 162*](note/minimal_repair_162.pdf) (Michael M. Ross, 2026). It extends [grimm-minimal-repair](https://github.com/michaelmross/grimm-minimal-repair), whose short-block theorem covers blocks of at most 101 composites.
+This repository accompanies the note [*Minimal Repair of Largest Prime Factors in Short Blocks: A Proof by Algorithm through Diameter 162*](http://doi.org/10.5281/zenodo.24807960) (Michael M. Ross, 2026). It extends [grimm-minimal-repair](https://github.com/michaelmross/grimm-minimal-repair), whose short-block theorem covers blocks of at most 101 composites.
 
 ## Result
 
